@@ -11,16 +11,8 @@
     <style>
         .meeting-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; background: var(--primary-soft); border: 1px solid var(--primary-line); border-radius: var(--radius-sm); padding: 20px 24px; margin: 16px 0 28px 0; }
         .meeting-facts .fact-value { font-weight: 600; }
-        .table-scroll { overflow-x: auto; margin: 12px 0 24px 0; }
-        .agenda-table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
-        .agenda-table th, .agenda-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
-        .agenda-table thead th { background: var(--surface-alt); color: var(--primary-dark); font-weight: 700; border-bottom: 2px solid var(--primary-line); }
-        .agenda-table td:first-child { white-space: nowrap; font-weight: 600; color: var(--primary-dark); }
-        .agenda-table .withdrawn td { color: var(--text-muted); }
-        .agenda-table .withdrawn .item-title { text-decoration: line-through; }
+        .withdrawn-item { text-decoration: line-through; color: var(--text-muted); }
         .status-note { display: inline-block; margin-top: 6px; font-size: 0.85rem; font-weight: 600; color: var(--primary-color); text-decoration: none; }
-        .update-box { background: var(--surface-alt); border-left: 4px solid var(--primary-color); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 16px 20px; margin: 16px 0 24px 0; }
-        .update-box p { margin: 0; }
         .notes-list li { margin-bottom: 8px; }
         #general-meetings h5 { font-size: 1.05rem; color: var(--primary-dark); margin: 28px 0 8px 0; }
     </style>
@@ -201,66 +193,18 @@
                 </p>
     
                 <h5>Agenda</h5>
-                <div class="table-scroll">
-                    <table class="agenda-table">
-                        <thead>
-                            <tr><th scope="col">No.</th><th scope="col">Item</th><th scope="col">For</th><th scope="col">Lead</th><th scope="col">Clause</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>1</td><td>Opening, and confirmation of quorum</td><td>Procedure</td><td>Chairperson</td><td>8.9, 8.10</td></tr>
-                            <tr><td>2</td><td>Ratification of the resolutions of the AGM of 16 November 2026 (parts (a) to (h) below; each part voted on separately)</td><td>Resolution</td><td>Chairperson</td><td>8.6</td></tr>
-                            <tr class="withdrawn"><td>3</td><td><span class="item-title">Adoption of the audited financial statements for the financial year ended 31 December 2025</span><br><span class="status-note">To be withdrawn at the meeting (see the update below)</span></td><td>Resolution</td><td>Treasurer</td><td>8.8(a), 11.1</td></tr>
-                            <tr><td>4</td><td>Receipt of the Committee's written Annual Report for FY2025, as presented orally at the AGM</td><td>Receive (no vote)</td><td>Secretary</td><td>8.8(a)</td></tr>
-                            <tr><td>5</td><td>Close</td><td></td><td>Chairperson</td><td></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-    
-                <div class="update-box">
-                    <p>
-                        <strong>Update on Item 3 (3 December 2026).</strong> The audit of the FY2025 accounts has not yet
-                        been completed. Item 3 will therefore be withdrawn at the meeting, and the audited financial
-                        statements will be presented at the next General Meeting. Items 2 and 4 will proceed as set out
-                        in the notice.
-                    </p>
-                </div>
-    
-                <p>As this is an Extraordinary General Meeting, only the business set out in the notice will be taken.</p>
-    
-                <h5>Item 2: Resolutions of the AGM of 16 November 2026 for Ratification</h5>
-                <p>
-                    Resolution: that each of the resolutions passed at the Annual General Meeting of 16 November 2026, as
-                    set out in parts (a) to (h) below, be ratified and confirmed and, except for part (f), so far as
-                    necessary approved afresh, notwithstanding that the meeting was convened on 13 days' notice instead
-                    of the two weeks required by Clause 8.6. Part (f), the election of the Honorary Auditors, is ratified
-                    only and not held again.
-                </p>
-                <div class="table-scroll">
-                    <table class="agenda-table">
-                        <thead>
-                            <tr><th scope="col">Part</th><th scope="col">Resolution passed at the AGM of 16 November 2026</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>(a)</td><td>Procedural resolution: that the meeting proceed notwithstanding that notice was given 13 days before the meeting instead of the two weeks required by Clause 8.6.</td></tr>
-                            <tr><td>(b)</td><td>Resolution 1, subscription rates: from 2027, 1 year S$30; 2 years S$50; 5 years S$100; student or retired member S$15 a year. The membership year runs from 1 October to 30 September (Clause 7.2).</td></tr>
-                            <tr><td>(c)</td><td>Resolution 2, minutes and election of 2025: that the minutes of the First AGM held on 9 December 2025 be confirmed, and that the election held at that meeting be ratified, including the one-off departure from the 28-day nomination notice in Clause 9.2.</td></tr>
-                            <tr><td>(d)</td><td>Resolution 3, auditor for FY2025: that the Committee's engagement of Edwin Tay &amp; Co. LLP as auditor for FY2025 be confirmed, and that the firm be appointed as the Section's auditor for that year.</td></tr>
-                            <tr><td>(e)</td><td>Resolution 4, election of Honorary Auditors: that, read with Clauses 8.8(b) and 11.2(a), Honorary Auditors under Clause 11.1 are elected only for a financial year whose accounts are not audited by a firm.</td></tr>
-                            <tr><td>(f)</td><td>Election of two Honorary Auditors for FY2026 (Clause 11.1): TAN Yong Ren and LI Jinzhou.</td></tr>
-                            <tr><td>(g)</td><td>Resolution 5, late AGMs: that the members acknowledge that the First AGM (9 December 2025, for FY2024) and the AGM of 16 November 2026 (for FY2025) were held after the four months allowed by Clause 8.2.</td></tr>
-                            <tr><td>(h)</td><td>Resolution 6, separate AGMs: that future AGMs be held separately from the Annual Combustion Meeting, within four months after the end of each financial year (Clause 8.2), and may be held online (Clause 8.3), beginning with the AGM for FY2026, to be held by 30 April 2027.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-    
-                <h5>Notes for Members</h5>
                 <ol class="notes-list">
-                    <li><strong>Who may vote.</strong> Members above 21 years of age (Clause 5.2) whose membership is in good standing (Clause 7.5(b)).</li>
-                    <li><strong>Quorum.</strong> 25% of the voting membership or 30 voting members, whichever is less (Clause 8.9). Proxies do not count towards the quorum. If there is no quorum when the meeting starts, it will be adjourned for half an hour, after which the members present form the quorum (Clause 8.10).</li>
-                    <li><strong>Voting.</strong> Each part of Item 2 will be voted on separately by an online poll that records each member's name. The Chairperson has a casting vote (Clause 8.11).</li>
-                    <li><strong>Proxies.</strong> Proxy voting is allowed (Clause 8.7). A member who cannot attend may appoint the Chair of the meeting or another member as proxy, using the form attached to the notice. Completed forms should be returned to <a href="mailto:office@ssci-combustion.org">office@ssci-combustion.org</a> by Sunday, 6 December 2026, 6:00 pm.</li>
-                    <li><strong>Enquiries.</strong> Members who have not received the notice, the proxy form or the meeting link, or who have questions before the meeting, may write to <a href="mailto:office@ssci-combustion.org">office@ssci-combustion.org</a>.</li>
+                    <li>Opening, and confirmation of quorum</li>
+                    <li>Ratification of the resolutions of the AGM of 16 November 2026</li>
+                    <li><span class="withdrawn-item">Adoption of the audited financial statements for the financial year ended 31 December 2025</span><br><span class="status-note">To be withdrawn at the meeting: the audit has not yet been completed, and the audited financial statements will be presented at the next General Meeting.</span></li>
+                    <li>Receipt of the Committee's written Annual Report for FY2025</li>
+                    <li>Close</li>
                 </ol>
+                <p>
+                    Proxy forms should be returned to <a href="mailto:office@ssci-combustion.org">office@ssci-combustion.org</a>
+                    by Sunday, 6 December 2026, 6:00 pm. Members who have not received the notice or the meeting link
+                    may write to the same address.
+                </p>
             </section>
         </section>
 
