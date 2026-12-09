@@ -2,7 +2,8 @@
 """Fetch the "Latest News" and "Upcoming Events" lists from The Combustion Institute homepage.
 
 Writes data/ci-news.js, which the SSCI home page reads to show "Latest News and Events from CI".
-Run automatically every day by .github/workflows/static.yml, or by hand:
+Run automatically every Tuesday at 08:36 Singapore time and on each deploy by
+.github/workflows/static.yml, or by hand:
 
     python3 scripts/fetch_ci_news.py
 
