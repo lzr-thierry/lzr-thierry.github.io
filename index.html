@@ -191,10 +191,13 @@
         var section = document.getElementById("ci-news");
         if (!data || !section) { return; }
 
-        function fill(items, listId, colId) {
+        function valid(item) {
+            return item && typeof item.title === "string" && /^https:\/\//.test(item.url || "");
+        }
+
+        function fill(items, count, listId, colId) {
             var list = document.getElementById(listId);
-            (items || []).slice(0, 6).forEach(function (item) {
-                if (!item || typeof item.title !== "string" || !/^https:\/\//.test(item.url || "")) { return; }
+            items.slice(0, count).forEach(function (item) {
                 var li = document.createElement("li");
                 var a = document.createElement("a");
                 a.href = item.url;
@@ -219,7 +222,7 @@
         // A CI event with the same title is not shown twice.
         var pinnedEvents = [
             {
-                title: "16th Asia-Pacific Conference on Combustion (ASPACC 2027), 5\u20139 December 2027, IIT Bombay, Mumbai",
+                title: "ASPACC 2027: 16th Asia-Pacific Conference on Combustion, 5\u20139 Dec 2027, Mumbai",
                 url: "https://www.aero.iitb.ac.in/aspacc2027/",
                 match: "asia-pacific conference on combustion"
             }
@@ -228,9 +231,13 @@
             var t = (item && typeof item.title === "string") ? item.title.toLowerCase() : "";
             return !pinnedEvents.some(function (p) { return t.indexOf(p.match) !== -1; });
         });
-        var events = pinnedEvents.concat(ciEvents);
+        var events = pinnedEvents.concat(ciEvents).filter(valid);
+        var news = (data.news || []).filter(valid);
 
-        var total = fill(data.news, "ci-news-list", "ci-news-col") + fill(events, "ci-events-list", "ci-events-col");
+        // Show the same number of items in both columns (at most 6) so they line up.
+        var count = 6;
+        if (news.length && events.length) { count = Math.min(count, news.length, events.length); }
+        var total = fill(news, count, "ci-news-list", "ci-news-col") + fill(events, count, "ci-events-list", "ci-events-col");
         if (!total) { return; }
 
         if (/^https:\/\/[^ ]+$/.test(data.calendar || "")) { document.getElementById("ci-events-calendar").href = data.calendar; }
