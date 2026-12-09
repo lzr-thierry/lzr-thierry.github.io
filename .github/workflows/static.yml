@@ -6,9 +6,10 @@ on:
   push:
     branches: ["main"]
 
-  # Redeploys once a day so the "Latest News from CI" list on the home page stays current
+  # Redeploys once a week, every Tuesday at 08:36 Singapore time (00:36 UTC), so the
+  # "Latest News and Events from CI" list on the home page stays current
   schedule:
-    - cron: "17 21 * * *"
+    - cron: "36 0 * * 2"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
