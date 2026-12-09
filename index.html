@@ -215,7 +215,22 @@
             return list.children.length;
         }
 
-        var total = fill(data.news, "ci-news-list", "ci-news-col") + fill(data.events, "ci-events-list", "ci-events-col");
+        // Events chosen by SSCI, shown first in the Upcoming Events column (edit by hand; remove an entry once the event has passed).
+        // A CI event with the same title is not shown twice.
+        var pinnedEvents = [
+            {
+                title: "16th Asia-Pacific Conference on Combustion (ASPACC 2027), 5\u20139 December 2027, IIT Bombay, Mumbai",
+                url: "https://www.aero.iitb.ac.in/aspacc2027/",
+                match: "asia-pacific conference on combustion"
+            }
+        ];
+        var ciEvents = (data.events || []).filter(function (item) {
+            var t = (item && typeof item.title === "string") ? item.title.toLowerCase() : "";
+            return !pinnedEvents.some(function (p) { return t.indexOf(p.match) !== -1; });
+        });
+        var events = pinnedEvents.concat(ciEvents);
+
+        var total = fill(data.news, "ci-news-list", "ci-news-col") + fill(events, "ci-events-list", "ci-events-col");
         if (!total) { return; }
 
         if (/^https:\/\/[^ ]+$/.test(data.calendar || "")) { document.getElementById("ci-events-calendar").href = data.calendar; }
